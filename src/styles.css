@@ -1,0 +1,139 @@
+:root {
+  --page-width-mm: 210mm;
+  --page-height-mm: 297mm;
+  --page-padding-mm: 20mm;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+.app-shell {
+  background: #f3f4f6;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.editor-area {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Visual page container (editor preview uses these) */
+.page {
+  background: white;
+  width: var(--page-width-mm);
+  min-height: var(--page-height-mm);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  padding: var(--page-padding-mm);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.page + .page {
+  margin-top: 20px;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.header,
+.footer {
+  pointer-events: none;
+  position: absolute;
+  left: var(--page-padding-mm);
+  right: var(--page-padding-mm);
+}
+
+.header {
+  top: 8mm;
+  height: 10mm;
+}
+.footer {
+  bottom: 8mm;
+  height: 10mm;
+}
+
+.content-area {
+  margin-top: 22mm; /* leave space for header */
+  margin-bottom: 22mm; /* leave space for footer */
+  height: calc(100% - 44mm);
+  overflow: hidden;
+}
+
+/* Editor styles */
+.editor-wrapper {
+  width: 800px;
+}
+
+.tiptap-editor {
+  min-height: 200px;
+  outline: none;
+}
+
+.toolbar {
+  margin-bottom: 8px;
+}
+
+/* Page break marker in editor content */
+.page-break {
+  border-top: 2px dashed #e11d48;
+  padding: 6px 0;
+  margin: 8px 0;
+}
+
+/* Custom Dropdown */
+.custom-dropdown {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white
+    url("data:image/svg+xml;utf8,<svg fill='%23333' height='18' viewBox='0 0 24 24' width='18'><path d='M7 10l5 5 5-5z'/></svg>")
+    no-repeat right 8px center;
+  appearance: none;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  background-size: 14px;
+  padding-right: 28px; /* space for arrow */
+}
+
+.custom-dropdown:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 3px rgba(0, 123, 255, 0.4);
+}
+
+/* Font Preview in font dropdown */
+.font-dropdown option {
+  font-size: 14px;
+}
+
+/* Bigger font preview in size dropdown */
+.size-dropdown option {
+  font-size: 14px;
+}
+
+/* Print rules: ensure each .page prints as its own sheet */
+@media print {
+  body {
+    background: white;
+  }
+  .page {
+    box-shadow: none;
+    page-break-after: always;
+    width: 100%;
+  }
+}
